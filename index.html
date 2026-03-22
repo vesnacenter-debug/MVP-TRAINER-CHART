@@ -18,7 +18,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 2rem;
+    padding: 1.5rem;
   }
 
   .setup-card {
@@ -27,20 +27,20 @@
     border-radius: 16px;
     padding: 2rem;
     width: 100%;
-    max-width: 420px;
+    max-width: 400px;
     text-align: center;
   }
 
   .setup-card h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 22px;
+    font-size: 20px;
     color: #e8c5e5;
     margin-bottom: 0.5rem;
   }
 
   .setup-card p {
-    font-size: 13px;
-    color: rgba(240,234,248,0.5);
+    font-size: 12px;
+    color: rgba(240,234,248,0.45);
     margin-bottom: 1.5rem;
     line-height: 1.6;
   }
@@ -48,19 +48,19 @@
   .field-group {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 1.2rem;
+    gap: 8px;
+    margin-bottom: 1rem;
     text-align: left;
   }
 
   .field-group label {
-    font-size: 11px;
-    color: rgba(240,234,248,0.5);
+    font-size: 10px;
+    color: rgba(240,234,248,0.45);
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
 
-  input[type="text"], input[type="password"] {
+  input[type="text"], input[type="date"], select {
     width: 100%;
     background: rgba(255,255,255,0.05);
     border: 0.5px solid rgba(212,160,210,0.25);
@@ -73,7 +73,9 @@
     transition: border-color 0.2s;
   }
 
-  input:focus { border-color: rgba(212,160,210,0.6); }
+  input:focus, select:focus { border-color: rgba(212,160,210,0.6); }
+
+  select option { background: #1a1425; color: #f0eaf8; }
 
   .btn {
     width: 100%;
@@ -87,33 +89,61 @@
     cursor: pointer;
     font-family: 'DM Sans', sans-serif;
     transition: opacity 0.2s;
+    margin-top: 0.5rem;
   }
 
   .btn:hover { opacity: 0.85; }
 
-  .error {
-    font-size: 12px;
-    color: #f09595;
-    margin-top: 0.75rem;
+  .copy-box {
+    margin-top: 1rem;
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(212,160,210,0.2);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 11px;
+    color: rgba(240,234,248,0.5);
+    word-break: break-all;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    display: none;
+  }
+
+  .copy-box:hover { border-color: rgba(212,160,210,0.5); }
+
+  .copy-label {
+    font-size: 10px;
+    color: rgba(240,234,248,0.35);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+  }
+
+  .copy-url { color: #c99dd4; }
+
+  .copied-msg {
+    font-size: 11px;
+    color: #1D9E75;
+    margin-top: 6px;
     display: none;
   }
 
   .chart-container {
     display: none;
     width: 100%;
-    max-width: 680px;
+    max-width: 640px;
   }
 
   .header {
     text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
   }
 
   .alumna-name {
     font-family: 'Playfair Display', serif;
-    font-size: 28px;
+    font-size: 26px;
     color: #e8c5e5;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
 
   .programa-badge {
@@ -122,7 +152,7 @@
     border: 0.5px solid rgba(180,127,192,0.4);
     border-radius: 20px;
     padding: 4px 14px;
-    font-size: 11px;
+    font-size: 10px;
     color: #c99dd4;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -131,22 +161,21 @@
   .main-grid {
     display: flex;
     flex-wrap: wrap;
-    gap: 2rem;
+    gap: 1.5rem;
     align-items: center;
     justify-content: center;
   }
 
   .donut-wrap {
     position: relative;
-    width: 240px;
-    height: 240px;
+    width: 200px;
+    height: 200px;
     flex-shrink: 0;
   }
 
   .donut-center {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: 50%; left: 50%;
     transform: translate(-50%, -50%);
     text-align: center;
     pointer-events: none;
@@ -154,13 +183,13 @@
 
   .semana-num {
     font-family: 'Playfair Display', serif;
-    font-size: 42px;
+    font-size: 38px;
     color: #e8c5e5;
     line-height: 1;
   }
 
   .semana-label {
-    font-size: 11px;
+    font-size: 10px;
     color: rgba(240,234,248,0.4);
     margin-top: 2px;
   }
@@ -168,22 +197,22 @@
   .etapas {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
     flex: 1;
-    min-width: 200px;
+    min-width: 190px;
   }
 
   .etapa-card {
-    padding: 12px 16px;
+    padding: 10px 14px;
     border-radius: 10px;
-    border: 0.5px solid rgba(255,255,255,0.08);
-    background: rgba(255,255,255,0.03);
+    border: 0.5px solid rgba(255,255,255,0.07);
+    background: rgba(255,255,255,0.02);
     transition: all 0.3s ease;
   }
 
   .etapa-card.active {
-    border-color: rgba(180,127,192,0.5);
-    background: rgba(180,127,192,0.08);
+    border-color: rgba(180,127,192,0.45);
+    background: rgba(180,127,192,0.07);
   }
 
   .etapa-num {
@@ -191,124 +220,129 @@
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
 
-  .etapa-nombre {
-    font-size: 13px;
-    color: rgba(240,234,248,0.7);
-  }
-
-  .etapa-semanas {
-    font-size: 10px;
-    color: rgba(240,234,248,0.35);
-    margin-top: 2px;
-  }
+  .etapa-nombre { font-size: 12px; color: rgba(240,234,248,0.65); }
+  .etapa-semanas { font-size: 10px; color: rgba(240,234,248,0.3); margin-top: 2px; }
 
   .footer-info {
     text-align: center;
-    margin-top: 1.5rem;
-    font-size: 12px;
+    margin-top: 1.2rem;
+    font-size: 11px;
     color: rgba(240,234,248,0.3);
   }
 
-  .loading {
-    text-align: center;
-    padding: 3rem;
-    color: rgba(240,234,248,0.4);
-    font-size: 14px;
+  .progress-bar-wrap {
+    margin-top: 1.2rem;
+    background: rgba(255,255,255,0.06);
+    border-radius: 20px;
+    height: 4px;
+    overflow: hidden;
   }
 
-  .dots::after {
-    content: '';
-    animation: dots 1.5s infinite;
+  .progress-bar {
+    height: 4px;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #b47fc0, #D4537E);
+    transition: width 1s ease;
   }
 
-  @keyframes dots {
-    0%   { content: ''; }
-    33%  { content: '.'; }
-    66%  { content: '..'; }
-    100% { content: '...'; }
+  .progress-label {
+    text-align: right;
+    font-size: 10px;
+    color: rgba(240,234,248,0.3);
+    margin-top: 4px;
   }
 </style>
 </head>
 <body>
 
 <div class="setup-card" id="setupCard">
-  <h2>MVP Trainer</h2>
-  <p>Ingresa tu token de Notion y el nombre exacto de la alumna para ver su progreso.</p>
-
-  <div class="field-group">
-    <label>Token de integración Notion</label>
-    <input type="password" id="tokenInput" placeholder="secret_..." />
-  </div>
+  <h2>Generar link de alumna</h2>
+  <p>Completa los datos y copia el link para pegarlo en Notion con /embed</p>
 
   <div class="field-group">
     <label>Nombre de la alumna</label>
-    <input type="text" id="alumnaInput" placeholder="Ej: María González" />
+    <input type="text" id="inputNombre" placeholder="Ej: María González" />
   </div>
 
-  <button class="btn" onclick="cargarAlumna()">Ver progreso</button>
-  <div class="error" id="errorMsg"></div>
+  <div class="field-group">
+    <label>Fecha de ingreso</label>
+    <input type="date" id="inputFecha" />
+  </div>
+
+  <div class="field-group">
+    <label>Programa</label>
+    <select id="inputPrograma">
+      <option value="MVP+TRAINER">MVP Trainer</option>
+      <option value="MVP+TECNICO+UV+LED">MVP Técnico UV LED</option>
+      <option value="OTRO">Otro</option>
+    </select>
+  </div>
+
+  <button class="btn" onclick="generarLink()">Generar link</button>
+
+  <div class="copy-box" id="copyBox" onclick="copiarLink()">
+    <div class="copy-label">Link para embed en Notion — clic para copiar</div>
+    <div class="copy-url" id="copyUrl"></div>
+    <div class="copied-msg" id="copiedMsg">¡Copiado!</div>
+  </div>
 </div>
 
 <div class="chart-container" id="chartContainer">
-  <div class="loading" id="loadingMsg"><span class="dots">Cargando</span></div>
-
-  <div id="chartContent" style="display:none;">
-    <div class="header">
-      <div class="alumna-name" id="alumnaNameDisplay"></div>
-      <div class="programa-badge" id="programaBadge"></div>
-    </div>
-
-    <div class="main-grid">
-      <div class="donut-wrap">
-        <canvas id="donutChart"></canvas>
-        <div class="donut-center">
-          <div class="semana-num" id="semanaNum">—</div>
-          <div class="semana-label">de 16 semanas</div>
-        </div>
-      </div>
-
-      <div class="etapas">
-        <div class="etapa-card" id="etapa1">
-          <div class="etapa-num" style="color:#b47fc0;">Etapa 1</div>
-          <div class="etapa-nombre">Transición de identidad</div>
-          <div class="etapa-semanas">Semanas 1–4</div>
-        </div>
-        <div class="etapa-card" id="etapa2">
-          <div class="etapa-num" style="color:#1D9E75;">Etapa 2</div>
-          <div class="etapa-nombre">Certificación profesional y UV LED</div>
-          <div class="etapa-semanas">Semanas 5–8</div>
-        </div>
-        <div class="etapa-card" id="etapa3">
-          <div class="etapa-num" style="color:#EF9F27;">Etapa 3</div>
-          <div class="etapa-nombre">Construcción de método y pedagogía</div>
-          <div class="etapa-semanas">Semanas 9–13</div>
-        </div>
-        <div class="etapa-card" id="etapa4">
-          <div class="etapa-num" style="color:#D4537E;">Etapa 4</div>
-          <div class="etapa-nombre">Posicionamiento y venta de formaciones</div>
-          <div class="etapa-semanas">Semanas 14–16</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-info" id="footerInfo"></div>
+  <div class="header">
+    <div class="alumna-name" id="alumnaNameDisplay"></div>
+    <div class="programa-badge" id="programaBadge"></div>
   </div>
+
+  <div class="main-grid">
+    <div class="donut-wrap">
+      <canvas id="donutChart"></canvas>
+      <div class="donut-center">
+        <div class="semana-num" id="semanaNum">—</div>
+        <div class="semana-label">de 16 semanas</div>
+      </div>
+    </div>
+
+    <div class="etapas">
+      <div class="etapa-card" id="etapa1">
+        <div class="etapa-num" style="color:#b47fc0;">Etapa 1</div>
+        <div class="etapa-nombre">Transición de identidad</div>
+        <div class="etapa-semanas">Semanas 1–4</div>
+      </div>
+      <div class="etapa-card" id="etapa2">
+        <div class="etapa-num" style="color:#1D9E75;">Etapa 2</div>
+        <div class="etapa-nombre">Certificación profesional y UV LED</div>
+        <div class="etapa-semanas">Semanas 5–8</div>
+      </div>
+      <div class="etapa-card" id="etapa3">
+        <div class="etapa-num" style="color:#EF9F27;">Etapa 3</div>
+        <div class="etapa-nombre">Construcción de método y pedagogía</div>
+        <div class="etapa-semanas">Semanas 9–13</div>
+      </div>
+      <div class="etapa-card" id="etapa4">
+        <div class="etapa-num" style="color:#D4537E;">Etapa 4</div>
+        <div class="etapa-nombre">Posicionamiento y venta de formaciones</div>
+        <div class="etapa-semanas">Semanas 14–16</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+  </div>
+  <div class="progress-label" id="progressLabel"></div>
+  <div class="footer-info" id="footerInfo"></div>
 </div>
 
 <script>
-const DB_ID = '32a0152c33928038b7e5dc89862a36ac';
-
 const ETAPAS = [
   { id: 'etapa1', color: '#b47fc0', semanas: 4 },
   { id: 'etapa2', color: '#1D9E75', semanas: 4 },
   { id: 'etapa3', color: '#EF9F27', semanas: 5 },
   { id: 'etapa4', color: '#D4537E', semanas: 3 }
 ];
-
-let chart = null;
 
 function getEtapaIdx(semana) {
   if (semana <= 4) return 0;
@@ -324,7 +358,7 @@ function buildChartData(semana) {
     const done = Math.min(rest, e.semanas);
     const empty = e.semanas - done;
     if (done > 0) { data.push(done); colors.push(e.color); }
-    if (empty > 0) { data.push(empty); colors.push('rgba(255,255,255,0.07)'); }
+    if (empty > 0) { data.push(empty); colors.push('rgba(255,255,255,0.06)'); }
     rest = Math.max(0, rest - e.semanas);
   });
   return { data, colors };
@@ -333,25 +367,13 @@ function buildChartData(semana) {
 function renderChart(semana) {
   const { data, colors } = buildChartData(semana);
   const ctx = document.getElementById('donutChart').getContext('2d');
-
-  if (chart) chart.destroy();
-
-  chart = new Chart(ctx, {
+  new Chart(ctx, {
     type: 'doughnut',
-    data: {
-      datasets: [{
-        data,
-        backgroundColor: colors,
-        borderWidth: 0,
-        hoverOffset: 0
-      }]
-    },
+    data: { datasets: [{ data, backgroundColor: colors, borderWidth: 0, hoverOffset: 0 }] },
     options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      cutout: '75%',
+      responsive: true, maintainAspectRatio: false, cutout: '75%',
       plugins: { legend: { display: false }, tooltip: { enabled: false } },
-      animation: { duration: 800 }
+      animation: { duration: 900 }
     }
   });
 
@@ -359,84 +381,65 @@ function renderChart(semana) {
 
   const idx = getEtapaIdx(semana);
   ETAPAS.forEach((e, i) => {
-    const card = document.getElementById(e.id);
-    card.classList.toggle('active', i === idx);
+    document.getElementById(e.id).classList.toggle('active', i === idx);
   });
+
+  const pct = Math.round((semana / 16) * 100);
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = pct + '% completado';
 }
 
-async function cargarAlumna() {
-  const token = document.getElementById('tokenInput').value.trim();
-  const nombre = document.getElementById('alumnaInput').value.trim();
-  const errorEl = document.getElementById('errorMsg');
+function generarLink() {
+  const nombre = document.getElementById('inputNombre').value.trim();
+  const fecha = document.getElementById('inputFecha').value;
+  const programa = document.getElementById('inputPrograma').value;
 
-  errorEl.style.display = 'none';
-
-  if (!token || !nombre) {
-    errorEl.textContent = 'Por favor completa ambos campos.';
-    errorEl.style.display = 'block';
+  if (!nombre || !fecha) {
+    alert('Por favor completa nombre y fecha de ingreso.');
     return;
   }
 
+  const base = window.location.origin + window.location.pathname;
+  const url = `${base}?inicio=${fecha}&nombre=${encodeURIComponent(nombre)}&programa=${programa}`;
+
+  document.getElementById('copyUrl').textContent = url;
+  document.getElementById('copyBox').style.display = 'block';
+}
+
+function copiarLink() {
+  const url = document.getElementById('copyUrl').textContent;
+  navigator.clipboard.writeText(url).then(() => {
+    const msg = document.getElementById('copiedMsg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 2000);
+  });
+}
+
+function initFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const inicio = params.get('inicio');
+  const nombre = params.get('nombre');
+  const programa = params.get('programa') || 'MVP+TRAINER';
+
+  if (!inicio || !nombre) return;
+
+  const fechaIngreso = new Date(inicio + 'T12:00:00');
+  const hoy = new Date();
+  const dias = Math.floor((hoy - fechaIngreso) / (1000 * 60 * 60 * 24));
+  const semana = Math.min(16, Math.max(1, Math.floor(dias / 7) + 1));
+
   document.getElementById('setupCard').style.display = 'none';
   document.getElementById('chartContainer').style.display = 'block';
-  document.getElementById('loadingMsg').style.display = 'block';
-  document.getElementById('chartContent').style.display = 'none';
 
-  try {
-    const res = await fetch(`https://api.notion.com/v1/databases/${DB_ID}/query`, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${token}`,
-        'Notion-Version': '2022-06-28',
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        filter: {
-          property: 'Nombre',
-          title: { contains: nombre }
-        }
-      })
-    });
+  document.getElementById('alumnaNameDisplay').textContent = decodeURIComponent(nombre);
+  document.getElementById('programaBadge').textContent = decodeURIComponent(programa).replace(/\+/g, ' ');
+  document.getElementById('footerInfo').textContent =
+    `Ingresó el ${fechaIngreso.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' })} · Día ${dias + 1} del programa`;
 
-    if (!res.ok) throw new Error('Token inválido o sin acceso a la base de datos.');
-
-    const json = await res.json();
-
-    if (!json.results || json.results.length === 0) {
-      throw new Error(`No se encontró ninguna alumna con el nombre "${nombre}".`);
-    }
-
-    const page = json.results[0];
-    const props = page.properties;
-
-    const nombreReal = props['Nombre']?.title?.[0]?.plain_text || nombre;
-    const programa = props['PROGRAMA']?.select?.name || '—';
-    const fechaStr = props['Fecha de Ingreso']?.date?.start || props['Fecha Ingreso']?.date?.start;
-
-    if (!fechaStr) throw new Error('La alumna no tiene fecha de ingreso registrada.');
-
-    const fechaIngreso = new Date(fechaStr);
-    const hoy = new Date();
-    const dias = Math.floor((hoy - fechaIngreso) / (1000 * 60 * 60 * 24));
-    const semana = Math.min(16, Math.max(1, Math.floor(dias / 7) + 1));
-
-    document.getElementById('alumnaNameDisplay').textContent = nombreReal;
-    document.getElementById('programaBadge').textContent = programa;
-    document.getElementById('footerInfo').textContent =
-      `Ingresó el ${fechaIngreso.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' })} · Día ${dias + 1} del programa`;
-
-    document.getElementById('loadingMsg').style.display = 'none';
-    document.getElementById('chartContent').style.display = 'block';
-
-    renderChart(semana);
-
-  } catch (err) {
-    document.getElementById('chartContainer').style.display = 'none';
-    document.getElementById('setupCard').style.display = 'block';
-    errorEl.textContent = err.message;
-    errorEl.style.display = 'block';
-  }
+  renderChart(semana);
 }
+
+initFromUrl();
 </script>
 </body>
 </html>
